@@ -1,73 +1,82 @@
-# React + TypeScript + Vite
+# Tarjmly AI 🌍✨
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A privacy-focused, feature-rich AI translation and chat application built with React, Vite, and Ollama. Translate text and images locally, refine results with context-aware chat, and manage your history—all without sending data to the cloud.
 
-Currently, two official plugins are available:
+![Tarjmly Demo](Images/demo-translate.png)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Features
 
-## React Compiler
+- **Advanced Translation**: 
+  - Supports 100+ language variants (e.g., Arabic (Egypt), English (US)).
+  - **Context-Aware**: Add notes (e.g., "Formal", "Medical") to guide the translation style.
+  - **Editable Output**: Directly edit and copy the translated result.
+  - **Image Translation**: Upload images to translate text embedded within them.
+- **Contextual Chat ("Discuss")**:
+  - Seamlessly hand off translations to a chat session.
+  - **Select-to-Discuss**: Highlight any text in the chat to instantly ask follow-up questions.
+  - Rich text constraints and visual feedback.
+- **Local Privacy**:
+  - Powered by [Ollama](https://ollama.com/) running locally on your machine.
+  - All history and settings stored in your browser (IndexedDB).
+- **Customizable**: Choose your preferred AI models (Gemma 2, Llama 3, etc.) and download them directly from the app.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Prerequisites
 
-## Expanding the ESLint configuration
+1.  **Node.js**: Install from [nodejs.org](https://nodejs.org/).
+2.  **Ollama**: Install from [ollama.com](https://ollama.com/).
+    - Make sure Ollama is running (`ollama serve`).
+    - *Note*: You may need to configure Ollama to allow cross-origin requests by setting `OLLAMA_ORIGINS="*"` in your environment.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Installation
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+1.  Clone the repository:
+    ```bash
+    git clone https://github.com/Hossamudin/tarjmly-AI.git
+    cd tarjmly-AI
+    ```
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+2.  Install dependencies:
+    ```bash
+    npm install
+    ```
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+3.  Start the development server:
+    ```bash
+    npm run dev
+    ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+4.  Open your browser at `http://localhost:5173`.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## How to Use
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+### 1. Translate Tab
+The core of the application. Select your languages, enter text (or upload an image), and add optional context notes.
+- **Top Bar**: Language selectors.
+- **Input**: Text area + Image upload button.
+- **Output**: Editable result + "Discuss" button to refine in Chat.
+
+![Translation Interface](Images/demo-translate.png)
+
+### 2. Chat Tab
+Refine your translations or have general conversations.
+- **Context Hand-off**: If you clicked "Discuss" on the translation page, your text and context are pre-filled here.
+- **Selection Menu**: Highlight any text in a message to see the "Ask AI" button for quick follow-ups.
+
+![Chat Interface](Images/demo-chat.png)
+
+### 3. History Tab
+View your past translations and chat sessions.
+- **Searchable**: Quickly find past work.
+- **Resume**: Click any item to restore that session.
+
+![History Interface](Images/demo-history.png)
+
+### 4. Settings Tab
+Manage your AI models and application preferences.
+- **Model Manager**: Pull new models (e.g., `gemma2`, `llama3`) directly from Ollama.
+- **Defaults**: Set your preferred default languages and model.
+
+![Settings Interface](Images/demo-settings.png)
+
+## License
+MIT
